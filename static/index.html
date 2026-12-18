@@ -8,8 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314603a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f5f7f2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 <script>
-// Runs before the page is drawn so a saved colour does not flash green first.
+// Runs before the page is drawn so the saved colour and the right screen show from the start.
+document.documentElement.dataset.view = "welcome";
 try { document.documentElement.dataset.pitch = localStorage.getItem("pitch") || "green"; } catch {}
+try { if (sessionStorage.getItem("playerName")) document.documentElement.dataset.view = "quiz"; } catch {}
 </script>
 </head>
 <body>
@@ -32,7 +34,17 @@ try { document.documentElement.dataset.pitch = localStorage.getItem("pitch") || 
     <div class="arc" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="welcome">
+    <h1><label for="name">Enter your player name</label></h1>
+    <form id="name-form" autocomplete="off">
+      <div class="chat">
+        <input id="name" type="text" maxlength="20" placeholder="Player name" autocapitalize="words" spellcheck="false">
+        <button type="submit">Kick off</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="quiz">
     <h1 id="question" tabindex="-1">Setting up the first question…</h1>
     <form id="form" autocomplete="off">
       <div class="chat">
@@ -45,12 +57,15 @@ try { document.documentElement.dataset.pitch = localStorage.getItem("pitch") || 
     <button id="pass" class="quiet" type="button" hidden>I don’t know this one</button>
   </main>
 
-  <fieldset class="colors" id="colors" aria-label="Background color">
-    <label title="Green"><input type="radio" name="pitch" value="green" aria-label="Green" style="--swatch: #14603a"></label>
-    <label title="Dark gray"><input type="radio" name="pitch" value="gray" aria-label="Dark gray" style="--swatch: #3a3c3f"></label>
-    <label title="Black"><input type="radio" name="pitch" value="black" aria-label="Black" style="--swatch: #000"></label>
-    <label title="White"><input type="radio" name="pitch" value="white" aria-label="White" style="--swatch: #fff"></label>
-  </fieldset>
+  <div class="corners">
+    <button id="player" class="player" type="button" title="Change name"></button>
+    <fieldset class="colors" id="colors" aria-label="Background color">
+      <label title="Green"><input type="radio" name="pitch" value="green" aria-label="Green" style="--swatch: #14603a"></label>
+      <label title="Dark gray"><input type="radio" name="pitch" value="gray" aria-label="Dark gray" style="--swatch: #3a3c3f"></label>
+      <label title="Black"><input type="radio" name="pitch" value="black" aria-label="Black" style="--swatch: #000"></label>
+      <label title="White"><input type="radio" name="pitch" value="white" aria-label="White" style="--swatch: #fff"></label>
+    </fieldset>
+  </div>
 
   <footer>
     <button id="restart" class="quiet" type="button">New match</button>

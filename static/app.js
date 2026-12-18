@@ -163,5 +163,36 @@ $("colors").addEventListener("change", (event) => {
   if (mode === "answering" && matchMedia("(pointer: fine)").matches && !event.target.matches(":focus-visible")) input.focus();
 });
 
+let started = false;
+
+function showQuiz(name) {
+  $("player").textContent = name;
+  $("player").setAttribute("aria-label", `${name}, change name`);
+  document.documentElement.dataset.view = "quiz";
+  if (!started) {
+    started = true;
+    loadQuestion();
+  } else if (mode === "answering") input.focus();
+}
+
+function showWelcome() {
+  document.documentElement.dataset.view = "welcome";
+  $("name").value = localStorage.getItem("playerName") || "";
+  $("name").select();
+}
+
+// The name stays in this browser. It is remembered for the next visit, but each visit starts on the welcome screen.
+$("name-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = $("name").value.trim();
+  if (!name) return $("name").focus();
+  sessionStorage.setItem("playerName", name);
+  localStorage.setItem("playerName", name);
+  showQuiz(name);
+});
+$("player").addEventListener("click", showWelcome);
+
 showState({ score: 0, answered: 0, level: 1, levels: 8, levelName: "Kickabout" });
-loadQuestion();
+const playerName = sessionStorage.getItem("playerName");
+if (playerName) showQuiz(playerName);
+else showWelcome();

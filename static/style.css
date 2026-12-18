@@ -18,6 +18,10 @@
 }
 *, ::before { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
+
+/* Two screens share one pitch. The welcome screen shows only the lines and the name box. */
+[data-view="welcome"] #quiz, [data-view="welcome"] .corners, [data-view="quiz"] #welcome { display: none; }
+[data-view="welcome"] :is(.side, .score, #restart) { visibility: hidden; }
 body {
   background: var(--grass);
   color: var(--chalk);
@@ -196,6 +200,23 @@ footer::before {
   pointer-events: none;
 }
 
+.player {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  max-width: calc(50% - 140px);
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.player:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 .colors {
   position: absolute;
   right: 18px;
@@ -240,8 +261,18 @@ footer::before {
   .value { font-size: 19px; }
   .ticks { gap: 3px; }
   .spot { bottom: 20px; }
-  .colors { position: static; margin-bottom: 14px; }
-  .colors label { width: 44px; height: 44px; }
+  .corners {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 8px;
+    margin-bottom: 14px;
+  }
+  .player, .colors { position: static; }
+  .player { min-width: 0; max-width: none; min-height: 44px; font-size: 21px; }
+  .colors { flex: none; }
+  .colors label { width: 40px; height: 44px; }
   .chat input { padding: 12px 10px; font-size: 20px; }
   .chat button { min-width: 84px; padding: 12px 14px; }
 }
