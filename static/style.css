@@ -1,8 +1,20 @@
 :root {
-  --grass: #14603a;
-  --chalk: #f5f7f2;
-  --line: rgb(245 247 242 / .3);
-  --soft: rgb(245 247 242 / .8);
+  --grass: #14603a;                 /* page background */
+  --chalk: #f5f7f2;                 /* text, chat box, ball */
+  --ink: #0d3b24;                   /* text typed in the chat box */
+  --line: rgb(245 247 242 / .3);    /* pitch lines */
+  --faint: rgb(245 247 242 / .3);   /* net, unreached levels, focus ring */
+  --soft: rgb(245 247 242 / .8);    /* secondary text */
+}
+:root[data-pitch="gray"] { --grass: #3a3c3f; --ink: #26282a; }
+:root[data-pitch="black"] { --grass: #000; --ink: #000; }
+:root[data-pitch="white"] {
+  --grass: #fff;
+  --chalk: #000;
+  --ink: #fff;
+  --line: #000;
+  --faint: rgb(0 0 0 / .25);
+  --soft: rgb(0 0 0 / .75);
 }
 *, ::before { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -46,8 +58,8 @@ h1:focus { outline: none; }
   border: 2px solid var(--chalk);
   border-bottom: 0;
   background:
-    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 7px);
+    repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(0deg, var(--faint) 0 1px, transparent 1px 7px);
 }
 .six {
   display: grid;
@@ -64,7 +76,7 @@ h1:focus { outline: none; }
 .label { font-size: 17px; color: var(--soft); }
 .value { margin-top: 2px; font-size: 25px; line-height: 1.15; }
 .ticks { display: flex; gap: 5px; margin-top: 14px; }
-.ticks i { flex: 0 1 14px; height: 4px; background: var(--line); transition: background .4s; }
+.ticks i { flex: 0 1 14px; height: 4px; background: var(--faint); transition: background .4s; }
 .ticks i.on { background: var(--chalk); }
 .spot {
   position: absolute;
@@ -120,9 +132,9 @@ form { width: min(620px, 100%); margin-top: 28px; }
   padding: 6px;
   border-radius: 14px;
   background: var(--chalk);
-  color: #0d3b24;
+  color: var(--ink);
 }
-.chat:focus-within { box-shadow: 0 0 0 4px var(--line); }
+.chat:focus-within { box-shadow: 0 0 0 4px var(--faint); }
 .chat input {
   flex: 1;
   min-width: 0;
@@ -132,7 +144,7 @@ form { width: min(620px, 100%); margin-top: 28px; }
   font-size: 22px;
 }
 .chat input:focus { outline: none; }
-.chat input::placeholder { color: #51705f; opacity: 1; }
+.chat input::placeholder { color: color-mix(in srgb, var(--ink) 70%, var(--chalk)); opacity: 1; }
 .chat button {
   min-width: 104px;
   padding: 12px 22px;
@@ -143,7 +155,7 @@ form { width: min(620px, 100%); margin-top: 28px; }
   font-size: 20px;
   cursor: pointer;
 }
-.chat button:hover:enabled { background: #0d4a2b; }
+.chat button:hover:enabled { background: color-mix(in srgb, var(--grass) 82%, var(--ink) 18%); text-decoration: underline; text-underline-offset: 4px; }
 .chat button:disabled { opacity: .5; cursor: default; }
 
 .result { width: min(620px, 100%); text-align: center; }
@@ -184,6 +196,28 @@ footer::before {
   pointer-events: none;
 }
 
+.colors {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  padding: 0;
+  border: 0;
+}
+.colors label { display: grid; place-items: center; width: 36px; height: 36px; cursor: pointer; }
+.colors input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--soft);
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+.colors input:checked { outline: 2px solid var(--chalk); outline-offset: 3px; }
+.colors input:focus-visible { outline: 3px dashed var(--chalk); outline-offset: 3px; }
+
 .ball {
   position: absolute;
   top: 0;
@@ -206,6 +240,8 @@ footer::before {
   .value { font-size: 19px; }
   .ticks { gap: 3px; }
   .spot { bottom: 20px; }
+  .colors { position: static; margin-bottom: 14px; }
+  .colors label { width: 44px; height: 44px; }
   .chat input { padding: 12px 10px; font-size: 20px; }
   .chat button { min-width: 84px; padding: 12px 14px; }
 }

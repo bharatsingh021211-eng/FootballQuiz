@@ -147,5 +147,21 @@ restart.addEventListener("click", () => {
   loadQuestion();
 });
 
+function setPitch(color) {
+  const root = document.documentElement;
+  root.dataset.pitch = color;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--grass").trim();
+}
+
+const colors = [...document.querySelectorAll('input[name="pitch"]')];
+const saved = colors.find((c) => c.value === document.documentElement.dataset.pitch) || colors[0];
+saved.checked = true;
+setPitch(saved.value);
+$("colors").addEventListener("change", (event) => {
+  setPitch(event.target.value);
+  try { localStorage.setItem("pitch", event.target.value); } catch { /* private browsing: lasts until reload */ }
+  if (mode === "answering" && matchMedia("(pointer: fine)").matches && !event.target.matches(":focus-visible")) input.focus();
+});
+
 showState({ score: 0, answered: 0, level: 1, levels: 8, levelName: "Kickabout" });
 loadQuestion();
