@@ -333,7 +333,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     port = int(setting("PORT", "3000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server = ThreadingHTTPServer((setting("HOST", "0.0.0.0"), port), Handler)
     print(f"Football quiz running at http://localhost:{port}  (Ctrl+C to stop)")
     if not setting("OPENAI_API_KEY"):
         print("No OpenAI key found: add it to the .env file.")
